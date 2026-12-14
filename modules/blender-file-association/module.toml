@@ -1,0 +1,4 @@
+name = "Association Blender native sous Windows"
+category = "creative"
+description = "Répare le double-clic .blend vers le build explicitement enregistré et retire les associations périmées, sans tâche de fond. Windows : application manuelle en PowerShell."
+manual = true

@@ -3,6 +3,10 @@
 Aide-mémoire pour remonter le poste de travail Windows. Pas de module `dotctl`
 ici (il cible Linux) : tout se fait à la main en suivant cette page.
 
+La réparation native du double-clic Blender est documentée et fournie en
+PowerShell dans [`blender-file-association`](../modules/blender-file-association/).
+Ce module est manuel sous Windows ; `dotctl apply` ne réalise pas cette opération.
+
 ## Applications (winget)
 
 ```powershell

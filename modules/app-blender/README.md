@@ -1,5 +1,9 @@
 # Blender Launcher
 
+Sous Windows, la procédure de restauration du double-clic `.blend` se trouve
+dans [`blender-file-association`](../blender-file-association/). Elle utilise
+l'enregistrement natif du build choisi et n'installe aucun suivi permanent.
+
 Installe le paquet AUR `blender-launcher-v2-bin` et son raccourci utilisateur.
 L’identifiant `app-blender` est conservé depuis le catalogue des applications,
 pour rester compatible avec les profils existants.
