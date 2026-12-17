@@ -1,0 +1,3 @@
+name = "Désactiver KWallet pour la session Plasma"
+category = "kde"
+description = "Désactive KWallet et le fournisseur de secrets KDE pour le compte courant. Les portefeuilles existants sont conservés."

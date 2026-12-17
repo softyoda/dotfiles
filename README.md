@@ -106,6 +106,7 @@ Après ajout d'un module : `dotctl list --md` régénère le catalogue ci-dessou
 | [`kde-app-locations`](modules/kde-app-locations/) | Ajoute au clic droit des applications les dossiers du programme et du raccourci, avec suivi événementiel des raccourcis locaux. |
 | [`kde-shortcuts`](modules/kde-shortcuts/) | Raccourcis globaux : Meta+C bascule le cube, Meta+A / Meta+Maj+A parcourent les activités, Ctrl+Alt+T n'ouvre plus Konsole. |
 | [`kde-theme`](modules/kde-theme/) | Apparence complète du bureau : thème We10XOS sombre, accent gris, icônes We10X, effets KWin (verre, flou, fenêtres molles), splash Watch_Dogs et fond d'écran flouté en diaporama. ✋ |
+| [`kwallet-off`](modules/kwallet-off/) | Désactive KWallet et le fournisseur de secrets KDE pour le compte courant. Les portefeuilles existants sont conservés. |
 | [`media-key-f9`](modules/media-key-f9/) | La touche F9 met en pause ou relance la musique/vidéo en cours, pour les claviers sans touches multimédia. |
 | [`mission-center-shortcut`](modules/mission-center-shortcut/) | Le raccourci Ctrl+Maj+Échap ouvre Mission Center (moniteur système), comme le gestionnaire de tâches de Windows. |
 | [`power-button`](modules/power-button/) | Le bouton d'alimentation éteint immédiatement, sans dialogue ni inhibition. |
