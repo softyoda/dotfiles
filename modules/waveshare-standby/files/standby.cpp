@@ -54,6 +54,9 @@ int main(int argc, char **argv) {
     QElapsedTimer age, renewal;
     QString path;
     bool dark = false, slept = false;
+    bool synchronized = false;
+    // A new Wayland idle timer starts at registration, even in an idle session.
+    const int initialIdle = idle->addIdleTimeout(1000);
     auto restore = [&] {
         if (!dark) return;
         if (!command("restore")) qWarning() << "USB restore failed, waiting for watchdog";
@@ -67,13 +70,20 @@ int main(int argc, char **argv) {
         renewal.start();
         qInfo() << "USB 0%";
     };
-    QObject::connect(idle, &KIdleTime::timeoutReached, [&](int, int) {
+    QObject::connect(idle, &KIdleTime::timeoutReached, [&](int id, int) {
+        if (id == initialIdle) {
+            idle->removeIdleTimeout(initialIdle);
+            idle->catchNextResumeEvent();
+            return;
+        }
+        if (!synchronized) return;
         path = output();
         if (path.isEmpty() || dark || inhibited() || readFile(path + "/dpms") != "On") return;
         idle->catchNextResumeEvent();
         dim();
     });
     QObject::connect(idle, &KIdleTime::resumingFromIdle, [&] {
+        synchronized = true;
         if (dark && !slept && readFile(path + "/dpms") == "On") restore();
     });
     QObject::connect(&tick, &QTimer::timeout, [&] {

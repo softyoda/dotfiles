@@ -26,6 +26,9 @@ La séquence testée sans flash visible a été la suivante.
 
 1. Après **298 secondes** d’inactivité, le service vérifie que PowerDevil
    autorise le changement d’état de l’écran, puis demande 0 % par USB.
+   Au lancement du service, il attend une première reprise d’activité pour
+   synchroniser son minuteur avec KDE. Avant celle-ci, il suit uniquement
+   la veille HDMI effective afin d’éviter un assombrissement prématuré.
 2. À **300 secondes**, KDE coupe le signal HDMI. Le service vérifie l’état
    DPMS et maintient la consigne à 0 %. Si KDE a déjà coupé la sortie,
    le service rattrape la mise en veille. Une veille annulée entraîne
