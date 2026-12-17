@@ -1,0 +1,56 @@
+name = "Veille tactile Waveshare WS050R"
+category = "hardware"
+description = "Coupe le rétroéclairage USB avant la veille HDMI de Plasma et demande 80 % au réveil tactile."
+vars = ["STANDBY_HOST"]
+
+[packages]
+pacman = ["kidletime", "qt6-base", "gcc", "pkgconf"]
+
+[[inputs]]
+key = "STANDBY_HOST"
+label = "Nom de la machine équipée du WS050R"
+required = true
+pattern = "^[a-zA-Z0-9][a-zA-Z0-9.-]*$"
+
+[[files]]
+src = "files/waveshare-idle.service"
+dst = "~/.config/systemd/user/waveshare-idle.service"
+template = true
+
+[[files]]
+src = "files/standby.cpp"
+dst = "~/.local/share/waveshare-standby/standby.cpp"
+
+[[parts]]
+id = "controller"
+name = "Accès USB permanent"
+description = "Installe un contrôleur système limité à deux valeurs de luminosité, accessible uniquement au compte configuré."
+default = false
+vars = ["STANDBY_USER", "STANDBY_HOST"]
+apply = "install-controller.sh"
+check = "check-controller.sh"
+
+[[parts.inputs]]
+key = "STANDBY_USER"
+label = "Compte local autorisé"
+required = true
+pattern = "^[a-z_][a-z0-9_-]*$"
+
+[[parts.files]]
+src = "files/controller.py"
+dst = "/usr/local/lib/waveshare-standby/controller.py"
+root = true
+mode = "644"
+
+[[parts.files]]
+src = "files/waveshare-standby.service"
+dst = "/etc/systemd/system/waveshare-standby.service"
+root = true
+mode = "644"
+
+[[parts.files]]
+src = "files/waveshare-standby.socket"
+dst = "/etc/systemd/system/waveshare-standby.socket"
+template = true
+root = true
+mode = "644"

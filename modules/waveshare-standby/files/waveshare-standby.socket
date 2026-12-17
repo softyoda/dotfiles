@@ -1,0 +1,12 @@
+[Unit]
+Description=Local Waveshare backlight control
+ConditionHost=${STANDBY_HOST}
+
+[Socket]
+ListenStream=/run/waveshare-standby/control
+SocketUser=${STANDBY_USER}
+SocketMode=0600
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

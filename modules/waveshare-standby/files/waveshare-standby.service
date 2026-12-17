@@ -1,0 +1,19 @@
+[Unit]
+Description=Waveshare WS050R backlight controller
+Requires=waveshare-standby.socket
+After=waveshare-standby.socket
+
+[Service]
+ExecStart=/usr/bin/python3 -I -S /usr/local/lib/waveshare-standby/controller.py
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+RestrictAddressFamilies=AF_UNIX
+CapabilityBoundingSet=
+DevicePolicy=closed
+DeviceAllow=char-hidraw rw
+Restart=on-failure
+RestartSec=3

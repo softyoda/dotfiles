@@ -12,6 +12,10 @@ Ce module est uniquement un adaptateur d’installation :
 - Les réglages `ROUND_SCALE` et `ROUND_OUTPUT` restent dans le profil/réglage privé de la machine.
 - Un checkout modifié localement ou provenant d’une autre origine est conservé ; l’installation s’arrête.
 
+## Veille et premier toucher
+
+Pour le modèle Waveshare WS050R, suivre le [guide de réinstallation de la veille tactile](../waveshare-standby/README.md). Il inclut la compilation séparée du greffon de réveil et les contrôles à faire après une mise à jour de KWin.
+
 ## Appliquer
 
 ```sh

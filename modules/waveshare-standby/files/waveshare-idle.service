@@ -1,0 +1,13 @@
+[Unit]
+Description=Coordinate Waveshare backlight with Plasma display sleep
+ConditionHost=${STANDBY_HOST}
+PartOf=graphical-session.target
+After=plasma-kwin_wayland.service
+
+[Service]
+ExecStart=%h/.local/libexec/waveshare-idle
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target
